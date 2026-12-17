@@ -1,0 +1,117 @@
+{
+  "sabores": [
+    {
+      "id": "chocolatudo",
+      "nome": "Chocolatudo",
+      "estilo": "chocolate",
+      "ativo": true
+    },
+    {
+      "id": "ninho",
+      "nome": "Ninho",
+      "estilo": "ninho",
+      "ativo": true
+    },
+    {
+      "id": "cenoura",
+      "nome": "Cenoura com chocolate",
+      "estilo": "cenoura",
+      "ativo": true
+    }
+  ],
+  "secoes": [
+    {
+      "id": "mini-vulcao",
+      "titulo": "Mini vulcão",
+      "descricao": "Bolinho com cobertura cremosa escorrendo pelas bordas.",
+      "itens": [
+        {
+          "id": "mini-2",
+          "nome": "Até 2 pessoas",
+          "detalhe": "",
+          "preco": 18,
+          "sabor": true,
+          "ativo": true
+        },
+        {
+          "id": "mini-5",
+          "nome": "Até 5 pessoas",
+          "detalhe": "",
+          "preco": 25,
+          "sabor": true,
+          "ativo": true
+        }
+      ]
+    },
+    {
+      "id": "bolo-vulcao",
+      "titulo": "Bolo vulcão",
+      "descricao": "Para festas e aniversários. Escolha pelo número de convidados.",
+      "itens": [
+        {
+          "id": "bolo-15",
+          "nome": "Até 15 pessoas",
+          "detalhe": "",
+          "preco": 45,
+          "sabor": true,
+          "ativo": true
+        },
+        {
+          "id": "bolo-25",
+          "nome": "Até 25 pessoas",
+          "detalhe": "",
+          "preco": 65,
+          "sabor": true,
+          "ativo": true
+        },
+        {
+          "id": "bolo-35",
+          "nome": "Até 35 pessoas",
+          "detalhe": "",
+          "preco": 85,
+          "sabor": true,
+          "ativo": true
+        },
+        {
+          "id": "bolo-50",
+          "nome": "Até 50 pessoas",
+          "detalhe": "",
+          "preco": 120,
+          "sabor": true,
+          "ativo": true
+        }
+      ]
+    },
+    {
+      "id": "fatias-docinhos",
+      "titulo": "Fatias e docinhos",
+      "descricao": "Para comer agora ou para presentear.",
+      "itens": [
+        {
+          "id": "fatia",
+          "nome": "Fatia de bolo",
+          "detalhe": "",
+          "preco": 12,
+          "sabor": true,
+          "ativo": true
+        },
+        {
+          "id": "caixinha-brigadeiro",
+          "nome": "Caixinha de brigadeiros",
+          "detalhe": "4 unidades",
+          "preco": 12,
+          "sabor": false,
+          "ativo": true
+        },
+        {
+          "id": "caixinha-ninho",
+          "nome": "Caixinha de Ninho",
+          "detalhe": "4 unidades",
+          "preco": 12,
+          "sabor": false,
+          "ativo": true
+        }
+      ]
+    }
+  ]
+}
