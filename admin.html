@@ -64,7 +64,7 @@
       background: var(--chocolate);
       color: var(--glace);
     }
-    .topo h1 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+    .topo h1 { font-family: var(--display); font-weight: 400; font-size: 1.375rem; line-height: 1.1; }
     .topo nav { display: flex; gap: 1rem; }
     .topo a, .topo button {
       border: 0;
@@ -74,6 +74,7 @@
       text-decoration: underline;
       text-underline-offset: 0.2em;
       padding: 0.5rem 0;
+      white-space: nowrap;
       cursor: pointer;
     }
     .topo :focus-visible { outline-color: var(--glace); }
@@ -191,8 +192,8 @@
 
     .ed {
       display: grid;
-      gap: 0.6rem;
-      padding: 1rem 0;
+      gap: 0.5rem;
+      padding: 0.9rem 0;
       border-top: 2px dashed var(--borda);
     }
     .ed.oculto .campo input, .ed.oculto .mini-bolo { opacity: 0.55; }
@@ -202,9 +203,11 @@
     .ed-sabor .campos-sabor { display: grid; gap: 0.6rem; }
     .ed-sabor .rodape-ed { grid-column: 1 / -1; }
 
-    .campos-item { display: grid; gap: 0.6rem; }
+    .campos-item { display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr) 7.5rem; }
+    .campos-item > :first-child { grid-column: 1 / -1; }
     @media (min-width: 40rem) {
       .campos-item { grid-template-columns: 2fr 1.4fr 1fr; }
+      .campos-item > :first-child { grid-column: auto; }
       .ed-sabor .campos-sabor { grid-template-columns: 1.3fr 1fr; }
     }
 
@@ -215,7 +218,7 @@
       justify-content: space-between;
       gap: 0.25rem 1rem;
     }
-    .opcoes { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    .opcoes { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 
     .acoes { display: flex; gap: 0.35rem; }
     .acoes button {

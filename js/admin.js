@@ -300,7 +300,7 @@
   function painelSabores() {
     return el('section', { class: 'painel' },
       el('div', { class: 'painel-topo' }, el('h2', null, 'Sabores')),
-      el('p', { class: 'ajuda' }, 'Aparecem no topo do cardápio e na hora de escolher o sabor de um bolo ou fatia.'),
+      el('p', { class: 'ajuda' }, 'Aparecem no topo do cardápio. Nos itens com "Escolher sabor" marcado, o cliente escolhe um destes sabores.'),
       el('ul', { class: 'lista' }, menu.sabores.map(linhaSabor)),
       el('button', {
         type: 'button',
@@ -372,7 +372,7 @@
         campoPreco(item, base + '.preco')),
       el('div', { class: 'rodape-ed' },
         el('div', { class: 'opcoes' },
-          caixa('Cliente escolhe o sabor', item.sabor, function (v) { item.sabor = v; }),
+          caixa('Escolher sabor', item.sabor, function (v) { item.sabor = v; }),
           caixa('Mostrar no site', item.ativo, function (v) { item.ativo = v; li.classList.toggle('oculto', !v); })),
         acoes(secao.itens, j, 'o item ' + nomeOu(item.nome, 'sem nome'))));
     return li;
