@@ -645,10 +645,95 @@
       .btn-claro:hover { background: var(--glace); }
     }
 
+    /* ---------- Carrossel de fotos ---------- */
+
+    .galeria { padding: 0.75rem 0 2.5rem; }
+    .galeria h2 { margin-bottom: 1.1rem; }
+
+    .galeria-palco { position: relative; margin-inline: -1.25rem; }
+
+    .fotos {
+      position: relative;
+      display: flex;
+      gap: 0.875rem;
+      margin: 0;
+      padding: 0 calc((100% - min(78%, 26rem)) / 2);
+      list-style: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .fotos::-webkit-scrollbar { display: none; }
+
+    .foto {
+      flex: 0 0 min(100%, 26rem);
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: #fff;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .pronta .foto:not(.ativa) { transform: scale(0.94); opacity: 0.6; }
+    .foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .foto-legenda { padding: 0.85rem 1.1rem 1.05rem; line-height: 1.35; }
+    .foto-legenda strong {
+      display: block;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      color: var(--chocolate);
+    }
+    .foto-legenda span { display: block; margin-top: 0.25rem; font-size: 0.9375rem; color: var(--texto-suave); }
+
+    .seta {
+      display: none;
+      position: absolute;
+      top: 42%;
+      z-index: 1;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border: 0;
+      border-radius: 50%;
+      background: var(--chocolate);
+      color: var(--glace);
+      cursor: pointer;
+    }
+    .seta svg { width: 1.2rem; height: 1.2rem; }
+    .seta:hover { background: var(--ganache); }
+    .seta:disabled { visibility: hidden; }
+    .seta-anterior { left: 1.25rem; }
+    .seta-proxima { right: 1.25rem; }
+    @media (hover: hover) and (pointer: fine) { .pronta .seta { display: grid; } }
+
+    .pontos { display: flex; justify-content: center; margin-top: 0.5rem; }
+    .pontos button {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2.25rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .pontos button::before {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 999px;
+      background: var(--pontilhado);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .pontos button[aria-current]::before { width: 1.5rem; background: var(--chocolate); }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .calda svg, .marca.pulo, dialog.janela[open] { animation: none; }
-      .barra, .marca, .btn, .toast { transition: none; }
+      .barra, .marca, .btn, .toast, .foto, .pontos button::before { transition: none; }
     }
   </style>
 </head>
@@ -698,6 +783,37 @@
   </div>
 
   <main class="cardapio" id="cardapio">
+    <section class="galeria" id="galeria" aria-labelledby="t-galeria">
+      <h2 id="t-galeria">Nossos bolos</h2>
+      <div class="galeria-palco">
+        <ul class="fotos" tabindex="0" aria-label="Fotos dos bolos">
+          <li class="foto">
+            <img src="img/bolos/chocolatudo-2.jpg" width="740" height="740" alt="Bolo Chocolatudo com granulado, morangos e brigadeiros em cima" decoding="async">
+            <div class="foto-legenda"><strong>Chocolatudo</strong><span>Morangos e brigadeiros são adicionais.</span></div>
+          </li>
+          <li class="foto">
+            <img src="img/bolos/red-velvet.jpg" width="830" height="830" alt="Bolo red velvet com creme branco, morangos e um topo de Papai Noel" loading="lazy" decoding="async">
+            <div class="foto-legenda"><strong>Red velvet</strong><span>Morangos são adicionais. Topo só para a foto.</span></div>
+          </li>
+          <li class="foto">
+            <img src="img/bolos/duo.jpg" width="700" height="700" alt="Bolo com metade da cobertura de Ninho e metade de chocolate, com morangos" loading="lazy" decoding="async">
+            <div class="foto-legenda"><strong>Duo</strong><span>Metade Ninho, metade Chocolatudo. Morangos são adicionais.</span></div>
+          </li>
+          <li class="foto">
+            <img src="img/bolos/ninho.jpg" width="770" height="770" alt="Bolo com cobertura cremosa de Ninho e morangos" loading="lazy" decoding="async">
+            <div class="foto-legenda"><strong>Ninho</strong><span>Morangos são adicionais.</span></div>
+          </li>
+          <li class="foto">
+            <img src="img/bolos/chocolatudo.jpg" width="960" height="960" alt="Bolo Chocolatudo com cobertura lisa de chocolate e morangos" loading="lazy" decoding="async">
+            <div class="foto-legenda"><strong>Chocolatudo</strong><span>Morangos são adicionais.</span></div>
+          </li>
+        </ul>
+        <button type="button" class="seta seta-anterior" aria-label="Foto anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+        <button type="button" class="seta seta-proxima" aria-label="Próxima foto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+      </div>
+      <div class="pontos"></div>
+    </section>
+
     <p class="dica">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
       Toque nos itens para montar seu pedido. No fim, você confere tudo e envia pelo WhatsApp.
@@ -797,6 +913,7 @@
   </dialog>
 
   <script src="js/comum.js"></script>
+  <script src="js/galeria.js"></script>
   <script src="js/cardapio.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ window.KM = (function () {
     'doce-de-leite': { rotulo: 'Doce de leite',         massa: '#F1D3A2', recheio: '#B8742F', cobertura: '#C98A4B', granulado: '#FFF1D6' },
     limao:           { rotulo: 'Limão ou maracujá',     massa: '#FAEDBF', recheio: '#F2C94C', cobertura: '#F6DA6A', granulado: '#7FA650' },
     'red-velvet':    { rotulo: 'Red velvet',            massa: '#A8323A', recheio: '#FFF8F0', cobertura: '#FFF8F0', granulado: '#A8323A' },
+    duo:             { rotulo: 'Duo (Ninho e chocolate)', massa: '#6B3A2C', recheio: '#3D1A1B', cobertura: '#FFF3CF', granulado: '#3D1A1B' },
     coco:            { rotulo: 'Coco',                  massa: '#FFF8EE', recheio: '#EFE3CC', cobertura: '#FFFFFF', granulado: '#CDB892' }
   };
 

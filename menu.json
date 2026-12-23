@@ -17,6 +17,18 @@
       "nome": "Cenoura com chocolate",
       "estilo": "cenoura",
       "ativo": true
+    },
+    {
+      "id": "red-velvet",
+      "nome": "Red velvet",
+      "estilo": "red-velvet",
+      "ativo": true
+    },
+    {
+      "id": "duo",
+      "nome": "Duo (Ninho e Chocolatudo)",
+      "estilo": "duo",
+      "ativo": true
     }
   ],
   "secoes": [
@@ -108,6 +120,29 @@
           "nome": "Caixinha de Ninho",
           "detalhe": "4 unidades",
           "preco": 12,
+          "sabor": false,
+          "ativo": true
+        }
+      ]
+    },
+    {
+      "id": "adicionais",
+      "titulo": "Adicionais",
+      "descricao": "Para deixar o bolo ainda melhor.",
+      "itens": [
+        {
+          "id": "adicional-morango",
+          "nome": "Morangos",
+          "detalhe": "Para qualquer tamanho de bolo",
+          "preco": 20,
+          "sabor": false,
+          "ativo": true
+        },
+        {
+          "id": "adicional-brigadeiro",
+          "nome": "Brigadeiros",
+          "detalhe": "Para qualquer tamanho de bolo",
+          "preco": 20,
           "sabor": false,
           "ativo": true
         }
